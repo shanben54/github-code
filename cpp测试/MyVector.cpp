@@ -106,6 +106,17 @@ const T* MyVector<T>::end()const{
     return data_+size_;
 }
 
+//<<重载，可以直接cout<<打印容器
+template<typename T>
+ostream& operator<<(ostream& os,const MyVector<T> &v){
+    os<<"[";
+    for(size_t i=0;i<v.size();i++){
+        if(i>0) os<<",";
+        os<<v[i];
+    }
+    return os<<"]";
+}
+
 int main(){
     MyVector<int> v;
     for(int i=0;i<10;i++){
@@ -123,6 +134,7 @@ int main(){
     for(int i=0;i<6;i++){
         a.push_back(i);
     }
+    cout<<"a="<<a<<endl;
     MyVector<int> b=a;
     b.push_back(99);
     cout<<b.size()<<endl;
