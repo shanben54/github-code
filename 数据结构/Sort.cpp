@@ -21,6 +21,77 @@ void InsertionSort(T arr[],int n,Cmp less){
     }
 }
 
+long long CountInsertionSort(vector<int> a){
+    long long c=0;
+    InsertionSort(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
+//直接选择排序
+//依次寻找剩下的元素中最小的，然后换到前面去
+template<typename T,typename CMP>
+void SelectionSort(T arr[],int n,CMP less){
+    for(int i=0;i<n;i++){
+        int tmp=i;
+        for(int j=i+1;j<n;j++){
+            if(less(arr[j],arr[tmp])){
+                tmp=j;
+            }
+        }
+        //如果下标一样就不用换了，减少一次交换
+        if(tmp!=i){
+            swap(arr[i],arr[tmp]);
+        }
+    }
+}
+
+long long CountSelectionSort(vector<int> a){
+    long long c=0;
+    SelectionSort(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
+//冒泡排序
+//相邻两两比较，每次把最小的元素移到最前面
+template<typename T,typename CMP>
+void BubbleSort(T aarr[],int n,CMP less){
+    for(int i=0;i<n-1;i++){
+        for(int j=n-1;j>i;j--){
+            if(less(arr[j],arr[j-1])){
+                swap(arr[j],arr[j-1]);
+            }
+        }
+    }
+}
+
+long long CountBubbleSort(vector<int> a){
+    long long c=0;
+    BubbleSort(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
+//冒泡排序优化
+//新增一个标志，如果这一轮都没有交换，说明数组已经有序了，可以直接退出
+template<typename T,typename CMP>
+void BubbleSort2(T arr[],int n,CMP less){
+    for(int i=0;i<n-1;i++){
+        bool ifswap=false;
+        for(int j=n-1;j>i;j--){
+            if(less(arr[j],arr[j-1])){
+                swap(arr[j],aarr[j-1]);
+                ifswap=true;
+            }
+        }
+        if(!ifswap) break;
+    }
+}
+
+long long CountBubbleSort2(vector<int> a){
+    long long c=0;
+    BubbleSort2(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
 //快速排序
 //不断将区间分割，使区间初步有序，左边都是小的，右边都是大的，一次消灭很多逆序，最终区间分割为最小时达到有序
 //分块函数，找到一个位置，使得左边都是小于它的，右边都是大于它的，达到初步有序
