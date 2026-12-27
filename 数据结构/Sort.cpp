@@ -4,7 +4,7 @@
 #include<ctime>
 using namespace std;
 
-//简单插入排序
+//直接插入排序
 //如果当前i比前面的更小，就像插牌一样往前动，较大的牌往后移动
 template<typename T,typename Cmp>
 void InsertionSort(T arr[],int n,Cmp less){
@@ -327,7 +327,7 @@ long long CountMergeSort(vector<int> a){
 }
 
 int main(){
-    srand(time(0));
+    srand(123456);
     int n=1000;
     vector<int> sam(n,3);
     vector<int> rnd(n);
@@ -336,14 +336,38 @@ int main(){
         arc.push_back(i);
         rnd[i]=rand();
     }
+    
+    cout<<"直接插入-随机:"<<CountInsertionSort(rnd)<<endl;
+    cout<<"直接插入-有序:"<<CountInsertionSort(arc)<<endl;
+    cout<<"直接插入-相同:"<<CountInsertionSort(sam)<<endl;
 
-    cout<<"随机:"<<CountQuickSort(rnd)<<endl;
-    cout<<"有序:"<<CountQuickSort(arc)<<endl;
-    cout<<"相同:"<<CountQuickSort(sam)<<endl;
+    cout<<"折半插入-随机:"<<CountBinaryInsertionSort(rnd)<<endl;
+    cout<<"折半插入-有序:"<<CountBinaryInsertionSort(arc)<<endl;
+    cout<<"折半插入-相同:"<<CountBinaryInsertionSort(sam)<<endl;
 
-    cout<<"三路-随机:"<<CountQSort3(rnd)<<endl;
-    cout<<"三路-有序:"<<CountQSort3(arc)<<endl;
-    cout<<"三路-相同:"<<CountQSort3(sam)<<endl;
+    cout<<"直接选择-随机:"<<CountSelectionSort(rnd)<<endl;
+    cout<<"直接选择-有序:"<<CountSelectionSort(arc)<<endl;
+    cout<<"直接选择-相同:"<<CountSelectionSort(sam)<<endl;
+
+    cout<<"冒泡-随机:"<<CountBubbleSort(rnd)<<endl;
+    cout<<"冒泡-有序:"<<CountBubbleSort(arc)<<endl;
+    cout<<"冒泡-相同:"<<CountBubbleSort(sam)<<endl;
+
+    cout<<"冒泡优化-随机:"<<CountBubbleSort2(rnd)<<endl;
+    cout<<"冒泡优化-有序:"<<CountBubbleSort2(arc)<<endl;
+    cout<<"冒泡优化-相同:"<<CountBubbleSort2(sam)<<endl;
+
+    cout<<"快排-随机:"<<CountQuickSort(rnd)<<endl;
+    cout<<"快排-有序:"<<CountQuickSort(arc)<<endl;
+    cout<<"快排-相同:"<<CountQuickSort(sam)<<endl;
+
+    cout<<"三路快排-随机:"<<CountQSort3(rnd)<<endl;
+    cout<<"三路快排-有序:"<<CountQSort3(arc)<<endl;
+    cout<<"三路快排-相同:"<<CountQSort3(sam)<<endl;
+
+    cout<<"锦标赛-随机:"<<CountTournamentSort(rnd)<<endl;
+    cout<<"锦标赛-有序:"<<CountTournamentSort(arc)<<endl;
+    cout<<"锦标赛-相同:"<<CountTournamentSort(sam)<<endl;
     
     cout<<"堆排序-随机:"<<CountHeapSort(rnd)<<endl;
     cout<<"堆排序-有序:"<<CountHeapSort(arc)<<endl;
