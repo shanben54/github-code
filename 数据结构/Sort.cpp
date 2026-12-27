@@ -27,10 +27,41 @@ long long CountInsertionSort(vector<int> a){
     return c;
 }
 
+//折半插入排序
+//在标记好之后使用二分来找到要插入的位置
+template<typename T,typename Cmp>
+void BinaryInsertionSort(T arr[],int n,Cmp less){
+    for(int i=1;i<n;i++){
+        if(less(arr[i],arr[i-1])){
+            T key=arr[i];
+            int low=0,high=i;
+            //找到第一个大于key的位置，等于也跳过，保证稳定性
+            while(low<high){
+                int mid=low+(high-low)/2;
+                if(less(key,arr[mid])){
+                    high=mid;
+                }else{
+                    low=mid+1;
+                }
+            }
+            for(int j=i;j>low;j--){
+                arr[j]=arr[j-1];
+            }
+            arr[low]=key;
+        }
+    } 
+}
+
+long long CountBinaryInsertionSort(vector<int> a){
+    long long c=0;
+    BinaryInsertionSort(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
 //直接选择排序
 //依次寻找剩下的元素中最小的，然后换到前面去
-template<typename T,typename CMP>
-void SelectionSort(T arr[],int n,CMP less){
+template<typename T,typename Cmp>
+void SelectionSort(T arr[],int n,Cmp less){
     for(int i=0;i<n;i++){
         int tmp=i;
         for(int j=i+1;j<n;j++){
@@ -53,8 +84,8 @@ long long CountSelectionSort(vector<int> a){
 
 //冒泡排序
 //相邻两两比较，每次把最小的元素移到最前面
-template<typename T,typename CMP>
-void BubbleSort(T aarr[],int n,CMP less){
+template<typename T,typename Cmp>
+void BubbleSort(T arr[],int n,Cmp less){
     for(int i=0;i<n-1;i++){
         for(int j=n-1;j>i;j--){
             if(less(arr[j],arr[j-1])){
@@ -72,13 +103,13 @@ long long CountBubbleSort(vector<int> a){
 
 //冒泡排序优化
 //新增一个标志，如果这一轮都没有交换，说明数组已经有序了，可以直接退出
-template<typename T,typename CMP>
-void BubbleSort2(T arr[],int n,CMP less){
+template<typename T,typename Cmp>
+void BubbleSort2(T arr[],int n,Cmp less){
     for(int i=0;i<n-1;i++){
         bool ifswap=false;
         for(int j=n-1;j>i;j--){
             if(less(arr[j],arr[j-1])){
-                swap(arr[j],aarr[j-1]);
+                swap(arr[j],arr[j-1]);
                 ifswap=true;
             }
         }
