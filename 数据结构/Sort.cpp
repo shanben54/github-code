@@ -238,6 +238,46 @@ long long CountHeapSort(vector<int> a){
     return c;
 }
 
+//锦标赛排序
+//利用树结构来储存，结点进行pk，更小的往上走，根结点就是最小的元素
+template<typename T,typename Cmp>
+void TournamentSort(T arr[],int n,Cmp less){
+    if(n<=1) return;
+    int m=1;
+    while(m<n) m*=2;//m是叶子数
+    vector<int> tree(2*m,-1);//建树，后m个数组用于储存元素，前m个用于记录排位建树，-1表示空
+    
+    //pk函数
+    auto winner=[&](int a,int b)->int{//有多个return需要显式写返回值
+        if(a==-1) return b;
+        if(b==-1) return a;
+        return less(arr[b],arr[a])?b:a;
+    };
+
+    for(int i=0;i<n;i++) tree[m+i]=i;//后m个位置储存元素的下标
+    for(int i=m-1;i>=1;i--) tree[i]=winner(tree[2*i],tree[2*i+1]);//初次建树,从下往上pk建树
+
+    vector<T> out(n);//排序后的数组
+    //n个数据处理n次
+    for(int k=0;k<n;k++){
+        int win=tree[1];//取出根结点,就是当前未排序元素里最小的
+        out[k]=arr[win];//记录下来
+        int pos=m+win;//找到这个元素
+        tree[pos]=-1;//标记为空
+        //更新树，只需要对这个元素路径上的结点进行更新
+        for(pos/=2;pos>=1;pos/=2){
+            tree[pos]=winner(tree[2*pos],tree[2*pos+1]);
+        }
+    }
+    for(int k=0;k<n;k++) arr[k]=out[k];//将排序后的数组搬回去
+}
+
+long long  CountTournamentSort(vector<int> a){
+    long long c=0;
+    TournamentSort(a.data(),(int)a.size(),[&c](int x,int y){c++;return x<y;});
+    return c;
+}
+
 //归并排序
 //归并函数，将已分别排序好的两段数组进行排序
 template<typename T,typename Cmp>
